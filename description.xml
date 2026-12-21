@@ -6,7 +6,7 @@
     <OpenOffice.org-minimal-version value="3.0" d:name="LibreOffice 3.0"/>
   </dependencies>
   <identifier value="org.pycalc.addin"/>
-  <version value="0.1.0"/>
+  <version value="0.2.0"/>
   <display-name>
     <name lang="en-US">PyCalc</name>
     <name lang="tr">PyCalc</name>

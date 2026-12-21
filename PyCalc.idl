@@ -6,5 +6,10 @@ module org { module pycalc {
         double sqrt( [in] double value );
         double pow( [in] double base, [in] double exponent );
         double sin( [in] double value );
+        sequence< sequence< double > > linspace(
+            [in] double start,
+            [in] double stop,
+            [in] long num
+        );
     };
 }; };

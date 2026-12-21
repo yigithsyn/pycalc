@@ -47,6 +47,26 @@
             </node>
           </node>
         </node>
+        <node oor:name="linspace" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en-US">PY_NUMPY.LINSPACE</value></prop>
+          <prop oor:name="Description"><value xml:lang="en-US">Creates evenly spaced values and returns them in a vertical column.</value></prop>
+          <prop oor:name="Category"><value>Mathematical</value></prop>
+          <prop oor:name="CompatibilityName"><value xml:lang="en-US">PY_NUMPY.LINSPACE</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="start" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en-US">start</value></prop>
+              <prop oor:name="Description"><value xml:lang="en-US">The starting value of the sequence.</value></prop>
+            </node>
+            <node oor:name="stop" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en-US">stop</value></prop>
+              <prop oor:name="Description"><value xml:lang="en-US">The ending value of the sequence.</value></prop>
+            </node>
+            <node oor:name="num" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en-US">num</value></prop>
+              <prop oor:name="Description"><value xml:lang="en-US">The number of values to return.</value></prop>
+            </node>
+          </node>
+        </node>
       </node>
     </node>
   </node>

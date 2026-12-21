@@ -4,6 +4,7 @@
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -16,15 +17,48 @@ def _program_dir():
     configured = os.environ.get("LIBREOFFICE_PROGRAM_DIR")
     candidates = [Path(configured)] if configured else []
 
-    for executable in ("soffice", "libreoffice"):
+    for executable in ("soffice", "soffice.exe", "libreoffice", "libreoffice.exe"):
         path = shutil.which(executable)
         if path:
             candidates.append(Path(path).resolve().parent)
 
     program_name = "program"
-    for base in (os.environ.get("PROGRAMFILES"), os.environ.get("PROGRAMFILES(X86)")):
+    program_files = (
+        os.environ.get("PROGRAMFILES"),
+        os.environ.get("PROGRAMFILES(X86)"),
+        os.environ.get("PROGRAMW6432"),
+    )
+    for base in dict.fromkeys(program_files):
         if base:
             candidates.append(Path(base) / "LibreOffice" / program_name)
+
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        candidates.append(Path(local_app_data) / "Programs" / "LibreOffice" / program_name)
+
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            registry_roots = (
+                (winreg.HKEY_LOCAL_MACHINE, winreg.KEY_READ),
+                (winreg.HKEY_LOCAL_MACHINE, winreg.KEY_READ | getattr(winreg, "KEY_WOW64_32KEY", 0)),
+                (winreg.HKEY_CURRENT_USER, winreg.KEY_READ),
+            )
+            for root, access in registry_roots:
+                try:
+                    with winreg.OpenKey(
+                        root,
+                        r"SOFTWARE\LibreOffice\UNO\InstallPath",
+                        0,
+                        access,
+                    ) as key:
+                        install_path, _ = winreg.QueryValueEx(key, "")
+                        candidates.append(Path(install_path) / "program")
+                except OSError:
+                    pass
+        except ImportError:
+            pass
 
     candidates.extend(
         (
@@ -50,6 +84,7 @@ def _unoidl_writer(program_dir):
         (
             program_dir.parent / "sdk" / "bin",
             program_dir / "sdk" / "bin",
+            program_dir,
         )
     )
     executable_names = ("unoidl-write", "unoidl-write.exe")

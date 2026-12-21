@@ -17,6 +17,23 @@ class PyCalc(unohelper.Base, XPyMath):
     def sin(self, value):
         return math.sin(value)
 
+    def linspace(self, start, stop, num):
+        if num < 1:
+            raise ValueError("num must be greater than or equal to 1")
+
+        try:
+            import numpy as np
+
+            values = np.linspace(start, stop, num=num)
+        except ImportError:
+            if num == 1:
+                values = (float(start),)
+            else:
+                step = (stop - start) / (num - 1)
+                values = tuple(float(start + index * step) for index in range(num))
+
+        return tuple((float(value),) for value in values)
+
 
 def create_instance(context):
     return PyCalc(context)
